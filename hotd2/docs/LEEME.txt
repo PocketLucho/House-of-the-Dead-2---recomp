@@ -34,7 +34,12 @@ mando"; el jugador 1 sigue con el ratón). Punto de mira azul; Start y Back son 
 OPCIONES (tecla Tab)
 - Opciones: Juego libre (activado por defecto), Color de la sangre.
 - Vídeo: gráficos OpenGL o Vulkan, Panorámico 16:9 (cámara 16:9 real, marcadores en 4:3, la
-  pistola apunta en toda la imagen), antialiasing FXAA, resolución interna, suavizar 2D, FPS.
+  pistola apunta en toda la imagen), antialiasing FXAA, resolución interna, suavizar 2D, FPS,
+  "Transparencias precisas" (desactívala en tarjetas lentas como Intel: mucho más ligera).
+- La interpolación de profundidad nativa va activada (evita los fallos de los suelos en Intel).
+- Equipos lentos: la primera vez que juegas se mide la velocidad; por debajo de 45 FPS se
+  desactivan las transparencias precisas y la resolución baja a 1,5x (y a 1x si sigue lento).
+  Se avisa en pantalla y se puede cambiar en Ajustes > Vídeo.
 - Sistema: región (Japón, EE. UU., Exportación), idioma, actualizaciones.
 - Trucos (en pausa): vida infinita (jugador 1 / jugador 2), munición infinita.
 

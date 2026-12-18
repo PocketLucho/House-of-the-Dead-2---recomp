@@ -33,7 +33,12 @@ gamepad"; player 1 keeps the mouse). Blue crosshair; Start and Back are its STAR
 OPTIONS (Tab key)
 - Options: Free Play (on by default), Blood color.
 - Video: OpenGL or Vulkan graphics, 16:9 widescreen (real 16:9 camera, 4:3 HUD, the gun aims
-  over the whole picture), FXAA antialiasing, internal resolution, smooth 2D, FPS.
+  over the whole picture), FXAA antialiasing, internal resolution, smooth 2D, FPS,
+  "Accurate transparency" (turn it off on slow GPUs such as Intel: much lighter).
+- Native depth interpolation is on (avoids the floor glitches on Intel GPUs).
+- Slow computers: the first time you play the speed is measured; below 45 FPS accurate
+  transparency is turned off and the resolution drops to 1.5x (1x if still slow). A notice is
+  shown; change it in Settings > Video.
 - System: region (Japan, USA, Export), language, updates.
 - Cheats (paused): infinite life (player 1 / player 2), infinite ammo.
 

@@ -2,6 +2,14 @@
 
 Last update: 2026-12-18
 
+## 2026-12-19 — slow GPUs (Intel)
+
+* Native depth interpolation (Flycast's option that fixed the floors on Intel) is back, on by default, in
+  the base's renderer (OpenGL and Vulkan). Floors next to the camera (vertices at z = 100000) render like
+  the reference.
+* "Accurate transparency" off now really uses one-pass sorted transparency (much lighter), and the first
+  play steps quality down automatically below 45 FPS.
+
 ## 2026-12-18 — on the common NAOMI base (branch `base-comun`)
 
 * The game now runs on the project's own runtime, the common base shared with Virtua NBA - Recomp
