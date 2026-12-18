@@ -49,7 +49,8 @@ El código recompilado se genera en tu PC a partir de tu propia ROM.
 | F11 | pantalla completa |
 | Mando | un stick apunta, A / R2 disparan, B / L2 recargan, Start = START, Guide o Back+Start = menú |
 
-Teclas y botones se cambian en Ajustes → Controles. Por ahora sólo el jugador 1 tiene pistola.
+Teclas y botones se cambian en Ajustes → Controles. El jugador 2 apunta con un segundo mando, o con el primero si activas "Pistola 2 con el primer mando"
+(el jugador 1 sigue con el ratón); su punto de mira es azul.
 
 ## Características
 

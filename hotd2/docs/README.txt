@@ -27,7 +27,8 @@ CONTROLS (player 1 = mouse as light gun)
   Alt+Enter              full screen
   Gamepad                either stick aims, A / R2 fire, B / L2 reload, Start = START,
                          Guide or Back+Start = menu
-Keys and buttons: Settings -> Controls. For now only player 1 has a gun.
+Keys and buttons: Settings -> Controls. Player 2: a second gamepad (or the first one, with Settings -> Controls -> "Gun 2 on the first
+gamepad"; player 1 keeps the mouse). Blue crosshair; Start and Back are its START and coin.
 
 OPTIONS (Tab key)
 - Options: Free Play (on by default), Blood color.

@@ -20,7 +20,9 @@ INSTALACIÓN
 CONTROLES
   Ratón = pistola del jugador 1: botón izquierdo dispara, derecho recarga, central / Enter START.
   Mando: un stick apunta, A o R2 disparan, B o L2 recargan, Start = START,
-  Guide o Back+Start = menú. 5 = moneda, F2 = Test. Por ahora sólo el jugador 1 tiene pistola.
+  Guide o Back+Start = menú. 5 = moneda, F2 = Test. 
+  Jugador 2: un segundo mando (o el primero, con Ajustes > Controles > "Pistola 2 con el primer
+  mando"; el jugador 1 sigue con el ratón). Punto de mira azul; Start y Back son su START y su moneda.
   Tab: menú (Continuar, Reiniciar, Ajustes, Trucos, Salir).
 
 STEAMOS (Steam Deck / Legion Go S)

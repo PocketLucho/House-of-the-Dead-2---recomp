@@ -27,7 +27,8 @@ CONTROLES (jugador 1 = ratón como pistola)
   Alt+Enter              pantalla completa
   Mando                  un stick apunta, A / R2 disparan, B / L2 recargan,
                          Start = START, Guide o Back+Start = menú
-Teclas y botones: Ajustes -> Controles. Por ahora sólo el jugador 1 tiene pistola.
+Teclas y botones: Ajustes -> Controles. Jugador 2: un segundo mando (o el primero, con Ajustes -> Controles -> "Pistola 2 con el primer
+mando"; el jugador 1 sigue con el ratón). Punto de mira azul; Start y Back son su START y su moneda.
 
 
 OPCIONES (tecla Tab)

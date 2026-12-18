@@ -49,7 +49,8 @@ The recompiled code is generated on your PC from your own ROM (see below).
 | F11 | full screen |
 | Gamepad | either stick aims, A / R2 fire, B / L2 reload, Start = START, Guide or Back+Start = menu |
 
-Keys and buttons can be changed in Settings → Controls. For now only player 1 has a light gun.
+Keys and buttons can be changed in Settings → Controls. Player 2 aims with a second gamepad, or with the first one when "Gun 2 on the first gamepad" is on
+(player 1 keeps the mouse); blue crosshair.
 
 ## Features
 

@@ -20,7 +20,9 @@ SETUP
 CONTROLS
   Mouse = player 1 light gun: left button fire, right button reload, middle / Enter START.
   Gamepad: either stick aims, A or R2 fire, B or L2 reload, Start = START,
-  Guide or Back+Start = menu. 5 = coin, F2 = Test. For now only player 1 has a gun.
+  Guide or Back+Start = menu. 5 = coin, F2 = Test. 
+  Player 2: a second gamepad (or the first one, with Settings > Controls > "Gun 2 on the first
+  gamepad"; player 1 keeps the mouse). Blue crosshair; Start and Back are its START and coin.
   Tab: menu (Resume, Reset, Settings, Cheats, Exit).
 
 STEAMOS (Steam Deck / Legion Go S)

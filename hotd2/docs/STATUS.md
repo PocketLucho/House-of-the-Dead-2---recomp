@@ -14,7 +14,9 @@ Last update: 2026-12-18
   program protocol variants (HOTD2 uploads its own MIE program: 0x13 / 0x17 swapped, answers framed without
   the node), game options (free play, blood color), a per-frame hook, an EEPROM hook (free play is the
   cabinet coin setting), a polygon hook for the 2D in widescreen, menu colors and background.
-* Not yet: player 2 light gun (a second mouse or gamepad), online play for gun games.
+* Player 2's light gun: a second gamepad, or the first one (Settings > Controls); tested with a virtual
+  gamepad (`VNBA_TEST_VPAD=1`): two players shooting at once.
+* Not yet: a second mouse for player 2, online play for gun games.
 
 ## Working
 
