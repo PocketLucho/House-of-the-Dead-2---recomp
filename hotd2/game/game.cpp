@@ -6,12 +6,16 @@
 #include "cfg/option.h"
 #include "hw/mem/addrspace.h"
 #include "hw/maple/maple_devs.h"	// NAOMI_*_KEY
+#include "hw/pvr/ta_ctx.h"	// Vertex, PolyParam
+#include <algorithm>
+#include <cmath>
 #include <cstring>
 #include <iterator>
 
 // the renderer's 2D adjustments for a stretched 4:3 frame
 extern float vnba_sprite_squeeze, vnba_sprite_keep_z;
-extern bool vnba_sprite_fill_edges;
+extern bool vnba_sprite_fill_edges, vnba_sprite_keep_fullscreen;
+extern void (*vnba_poly_hook)(Vertex *v, u32 count, u32 listType, PolyParam *pp);
 
 namespace {
 
@@ -133,6 +137,16 @@ void gunRange()
 	addrspace::write16(LIMITS + 2, (u16)-x);
 }
 
+// free play is a cabinet setting: the coin setting in the EEPROM's system record (offset 9,
+// setting - 1; 26 = #27 FREE PLAY), read by the game when it starts
+void eepromRead(u8 *eeprom)
+{
+	if (option(OPT_FREEPLAY) && eeprom[9] != 26)
+		eepromWrite(eeprom, 9, 26);
+	else if (!option(OPT_FREEPLAY) && eeprom[9] == 26)
+		eepromWrite(eeprom, 9, 0);	// back to 1 coin, 1 credit
+}
+
 void frameTick()
 {
 	if (option(OPT_FREEPLAY)) {
@@ -149,6 +163,34 @@ void frameTick()
 	}
 }
 
+// Widescreen: the 2D (HUD, menus, texts) is drawn as flat polygons at z = 1, not as sprites:
+// squeezed back to 4:3 proportions. Full-width bands touching the top or bottom edge (the
+// cutscene letterbox bars, x 72.8-567.2 through the 16:9 camera) are widened to the whole frame;
+// full-screen layers (fades) are left as they are.
+void wsPolyHook(Vertex *v, u32 count, u32 listType, PolyParam *pp)
+{
+	const float z = v[0].z;
+	float minx = v[0].x, maxx = v[0].x, miny = v[0].y, maxy = v[0].y;
+	for (u32 i = 1; i < count; i++) {
+		if (std::fabs(v[i].z - z) > z * 1e-4f)
+			return;		// not flat: 3D
+		minx = std::min(minx, v[i].x); maxx = std::max(maxx, v[i].x);
+		miny = std::min(miny, v[i].y); maxy = std::max(maxy, v[i].y);
+	}
+	if ((miny <= 1.f || maxy >= 479.f) && std::fabs((minx + maxx) * 0.5f - 320.f) < 2.f
+			&& minx > 1.f && maxx - minx >= 640.f * vnba_sprite_squeeze - 8.f) {
+		for (u32 i = 0; i < count; i++)
+			v[i].x = 320.f + (v[i].x - 320.f) / vnba_sprite_squeeze;
+		return;
+	}
+	if (z < 1.f)
+		return;
+	if (minx <= 1.f && maxx >= 639.f)
+		return;		// full-screen 2D layer (fade)
+	for (u32 i = 0; i < count; i++)
+		v[i].x = 320.f + (v[i].x - 320.f) * vnba_sprite_squeeze;
+}
+
 // native widescreen: the game's camera 16:9 (aspect constant, patched every frame by frameTick
 // since the program is loaded by the BIOS), the 4:3 frame stretched to 16:9, the 2D sprites
 // (HUD, menus) squeezed back to their 4:3 proportions
@@ -156,6 +198,8 @@ void applyPatches(Widescreen mode)
 {
 	wide = mode != Widescreen::Off;
 	if (!wide) {
+		vnba_poly_hook = nullptr;
+		vnba_sprite_keep_fullscreen = false;
 		vnba_sprite_squeeze = 1.f;
 		vnba_sprite_fill_edges = false;
 		config::Widescreen.override(false);
@@ -167,6 +211,8 @@ void applyPatches(Widescreen mode)
 	vnba_sprite_squeeze = 0.75f;
 	vnba_sprite_fill_edges = true;
 	vnba_sprite_keep_z = 0.f;
+	vnba_sprite_keep_fullscreen = true;
+	vnba_poly_hook = wsPolyHook;
 }
 
 } // namespace
@@ -187,7 +233,7 @@ const Profile& profile()
 		kButtons, (int)std::size(kButtons), 2,
 		NAOMI_GAME_REPO, NAOMI_GAME_PKG "-win64.zip", NAOMI_GAME_PKG "-linux-x64.tar.gz",
 		"CONSTRUIR_JUEGO.bat", "build_game.sh",
-		kCheats, (int)std::size(kCheats), true, applyPatches, nullptr, frameTick,
+		kCheats, (int)std::size(kCheats), true, applyPatches, nullptr, frameTick, eepromRead,
 		kOptions, (int)std::size(kOptions),
 	};
 	return p;

@@ -15,12 +15,12 @@ INSTALACIÓN
 2. Abre una terminal en esta carpeta y ejecuta UNA vez:   ./build_game.sh
    Genera el código del juego a partir de TU ROM y lo compila en libhotd2_game.so.
 3. Para jugar ejecuta:   ./HouseOfTheDead2.sh
-   (si falla, el motivo se muestra en una ventana y se guarda en hotd2.log)
+   (si falla, el motivo se muestra en una ventana y se guarda en vnba.log)
 
 CONTROLES
   Ratón = pistola del jugador 1: botón izquierdo dispara, derecho recarga, central / Enter START.
-  Mando: el stick izquierdo apunta, A o R2 disparan, B o L2 recargan, Start = START,
-  Back = menú.
+  Mando: un stick apunta, A o R2 disparan, B o L2 recargan, Start = START,
+  Guide o Back+Start = menú. 5 = moneda, F2 = Test. Por ahora sólo el jugador 1 tiene pistola.
   Tab: menú (Continuar, Reiniciar, Ajustes, Trucos, Salir).
 
 STEAMOS (Steam Deck / Legion Go S)
@@ -39,5 +39,5 @@ STEAMOS (Steam Deck / Legion Go S)
    "Como ratón"; R2 y L2 siguen disparando y recargando.
 
 Este paquete no contiene nada del juego. libhotd2_game.so y data/hotd2_boot_*.state se
-generan con tus archivos: no los compartas. Licencia GPL v2 (basado en Flycast).
+generan con tus archivos: no los compartas. Licencia GPL v2 (nació de Flycast; hoy usa la base propia DC-PC-Base-comun).
 Código fuente: https://github.com/PocketLucho/House-of-the-Dead-2---recomp

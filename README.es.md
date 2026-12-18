@@ -5,8 +5,10 @@ Hecho por **Pocket_lucho** con Claude. [Read in English](README.md)
 
 El código máquina SH-4 del juego se traduce de antemano a C++ (una función por bloque básico) y se
 compila a código nativo. El resto del hardware de NAOMI (gráficos PowerVR2, sonido AICA, entradas JVS con
-pistolas, cartucho) lo aporta un fork de [Flycast](https://github.com/flyinghead/flycast). Usa el mismo
-motor que [Virtua NBA - Recomp](https://github.com/PocketLucho/Virtua-NBA---Recompilation).
+pistolas, cartucho) lo emula el runtime propio del proyecto, la base común de las recompilaciones de NAOMI
+([DC-PC-Base-comun](https://github.com/PocketLucho/DC-PC-Base-comun), el submódulo `base/`), compartida con
+[Virtua NBA - Recomp](https://github.com/PocketLucho/Virtua-NBA---Recompilation). El proyecto nació de
+[Flycast](https://github.com/flyinghead/flycast).
 
 Si quieres apoyarme: https://buymeacoffee.com/pocket_lucho
 
@@ -41,27 +43,28 @@ El código recompilado se genera en tu PC a partir de tu propia ROM.
 | Botón izquierdo | disparar |
 | Botón derecho | recargar |
 | Botón central / Enter | START |
-| Q | insertar moneda (sólo con el juego libre desactivado) |
+| 5 | insertar moneda (sólo con el juego libre desactivado) |
+| F2 | botón Test (menú de test del juego: dificultad, vidas, pistola) |
 | Tab | menú (Continuar, Reiniciar, Ajustes, Trucos, Salir) |
-| Alt+Enter | pantalla completa |
-| Mando | stick izquierdo apunta, A / R2 disparan, B / L2 recargan, Start = START, Back = menú |
+| F11 | pantalla completa |
+| Mando | un stick apunta, A / R2 disparan, B / L2 recargan, Start = START, Guide o Back+Start = menú |
 
-El jugador 2 (mando o un segundo ratón con "Use Raw Input") se configura en Ajustes → Controles.
+Teclas y botones se cambian en Ajustes → Controles. Por ahora sólo el jugador 1 tiene pistola.
 
 ## Características
 
 * Rendimiento nativo (código recompilado, sin JIT); lo que no esté precompilado lo ejecuta un intérprete
   con el mismo coste en ciclos.
 * Arranque sin BIOS desde una instantánea, una por región (Japón, EE. UU., Exportación), con selector de región.
-* **Juego libre (Free Play)** activado por defecto (Ajustes → General).
-* Selector de **color de la sangre** (el ajuste BLOOD COLOR de la máquina: rojo o verde). No depende de la región.
+* **Juego libre (Free Play)** activado por defecto (Ajustes → Opciones).
+* Selector de **color de la sangre** (Ajustes → Opciones; el ajuste BLOOD COLOR de la máquina: rojo o verde).
 * **16:9 nativo**: la cámara del juego genera la vista panorámica real y el HUD mantiene sus proporciones 4:3;
   la pistola apunta en toda la imagen panorámica.
 * Rango de la pistola ampliado: el disparo cae exactamente bajo el punto de mira del ratón, hasta los bordes.
-* Interpolación nativa de profundidad activada por defecto (arregla las texturas de los suelos).
-* Antialiasing FXAA (DirectX 11 / OpenGL) además del supermuestreo (resolución interna).
+* OpenGL 4.3 o Vulkan 1.3, antialiasing FXAA además del supermuestreo (resolución interna), suavizar 2D, FPS.
 * Trucos integrados: vida infinita (por jugador) y munición infinita (sin recargar).
-* Interfaz en español e inglés (más los otros idiomas de Flycast), menús reducidos y botón Reiniciar.
+* Lanzador y menús propios en español e inglés, reasignar botones, estados guardados.
+* Actualizador integrado (Ajustes → Sistema → Actualizaciones).
 
 No es posible: ray tracing. El juego no entrega una escena 3D al hardware; envía al PowerVR2 triángulos ya
 proyectados e iluminados, así que no hay geometría, materiales ni luces contra los que trazar rayos.
@@ -84,14 +87,14 @@ Ver [README.md](README.md#building-from-source). Documentación técnica (en ing
 
 ## Legal
 
-* Licencia **GNU GPL v2** (heredada de Flycast, ver `LICENSE`). El README original de Flycast se conserva en
-  [README.flycast.md](README.flycast.md).
+* Licencia **GNU GPL v2** (heredada de Flycast, ver `LICENSE`). El README original de Flycast se conserva en la
+  base (`base/README.flycast.md`).
 * No contiene **ningún material con copyright de Sega**: ni ROM, ni BIOS, ni gráficos, sonidos, música o código
   del juego traducido. Gráficos, sonido y música se leen siempre en tiempo de ejecución de la ROM del
   usuario, así que no hay nada que extraer ni convertir; el código recompilado (`hotd2_game.dll`) y las
   instantáneas de arranque (`data/hotd2_boot_*.state`, que contienen la BIOS y la memoria del juego) se generan
   en el PC del usuario con sus archivos y **no deben redistribuirse**.
-* `hotd2/builder/hotd2_seeds.txt` sólo contiene direcciones de puntos de entrada de código, para guiar al decodificador.
+* `hotd2/seeds.txt` sólo contiene direcciones de puntos de entrada de código, para guiar al decodificador.
 * El icono del programa es un dibujo original; no se usa el logotipo del juego.
 * "The House of the Dead", "SEGA" y "NAOMI" son marcas de sus propietarios y sólo se usan para indicar con qué es
   compatible este software. Este proyecto no está afiliado a ellos ni cuenta con su respaldo.

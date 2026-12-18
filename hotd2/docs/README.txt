@@ -21,24 +21,29 @@ CONTROLS (player 1 = mouse as light gun)
   Left button            fire
   Right button           reload
   Middle button / Enter  START
-  Q                      insert coin (only if Free Play is disabled)
+  5                      insert coin (only if Free Play is disabled)
+  F2                     Test button: the game's test menu (difficulty, lives, gun)
   Tab                    menu: Resume, Reset, Settings, Cheats, Exit
   Alt+Enter              full screen
-  Gamepad                left stick aims, A / R2 fire, B / L2 reload, Start = START
-Player 2 (gamepad or second mouse) and the crosshairs: Settings -> Controls.
+  Gamepad                either stick aims, A / R2 fire, B / L2 reload, Start = START,
+                         Guide or Back+Start = menu
+Keys and buttons: Settings -> Controls. For now only player 1 has a gun.
 
 OPTIONS (Tab key)
-- General: Region (Japan, USA, Export), Blood Color (red / green), Free Play (on by default).
-- Video: "Widescreen 16:9" (real 16:9 camera, 4:3 HUD, the gun aims over the whole picture),
-  "Antialiasing (FXAA)", Internal Resolution (supersampling), Native Depth Interpolation.
-- Cheats: infinite life (player 1 / player 2), infinite ammo (no reload).
-- The game's own test menu (difficulty, lives, gun calibration) is reached with the Test
-  button (see Settings -> Controls).
+- Options: Free Play (on by default), Blood color.
+- Video: OpenGL or Vulkan graphics, 16:9 widescreen (real 16:9 camera, 4:3 HUD, the gun aims
+  over the whole picture), FXAA antialiasing, internal resolution, smooth 2D, FPS.
+- System: region (Japan, USA, Export), language, updates.
+- Cheats (paused): infinite life (player 1 / player 2), infinite ammo.
+
+UPDATES: Settings > System > Updates looks for a new version on GitHub, downloads and installs
+it (settings and the built game are kept). If the new version improves the game code, the menu
+suggests Settings > System > Build the game code again.
 
 TROUBLESHOOTING
 - "Game code module not found": run BUILD_GAME.bat.
-- After updating the .exe to a new version: run BUILD_GAME.bat again.
+- If the menu says the game code can be improved: Settings > System > Build the game code again.
 - Boot problems: delete data\hotd2_boot_*.state (recreated with the BIOS files).
 
-GPL v2 license (based on Flycast). Source code:
+GPL v2 license (it started from Flycast; it now uses the project's own base, DC-PC-Base-comun). Source code:
 https://github.com/PocketLucho/House-of-the-Dead-2---recomp

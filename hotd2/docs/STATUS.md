@@ -1,6 +1,20 @@
 # Development notes — The House of the Dead 2 Recomp
 
-Last update: 2026-11-21
+Last update: 2026-12-18
+
+## 2026-12-18 — on the common NAOMI base (branch `base-comun`)
+
+* The game now runs on the project's own runtime, the common base shared with Virtua NBA - Recomp
+  ([DC-PC-Base-comun](https://github.com/PocketLucho/DC-PC-Base-comun), `base/` submodule), without Flycast.
+  This game's part is `hotd2/` (`game.env`, `game/game.cpp`, `seeds.txt`, `res/`, `docs/`).
+* Tested on Linux from the release package: builder (BIOS boot, snapshot, 78,724 blocks, module), attract
+  mode, free play, START, shooting with the mouse, reloading off screen, chapter 1, native 16:9 with the 4:3
+  HUD and full-width cutscene bars.
+* The base gained for this game: light guns (JVS analog channels, mouse / stick aiming, crosshair), the MIE
+  program protocol variants (HOTD2 uploads its own MIE program: 0x13 / 0x17 swapped, answers framed without
+  the node), game options (free play, blood color), a per-frame hook, an EEPROM hook (free play is the
+  cabinet coin setting), a polygon hook for the 2D in widescreen, menu colors and background.
+* Not yet: player 2 light gun (a second mouse or gamepad), online play for gun games.
 
 ## Working
 

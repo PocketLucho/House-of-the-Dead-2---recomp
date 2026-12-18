@@ -21,27 +21,30 @@ CONTROLES (jugador 1 = ratón como pistola)
   Botón izquierdo        disparar
   Botón derecho          recargar
   Botón central / Enter  START
-  Q                      insertar moneda (sólo con el juego libre desactivado)
+  5                      insertar moneda (sólo con el juego libre desactivado)
+  F2                     botón Test: menú de test del juego (dificultad, vidas, pistola)
   Tab                    menú: Continuar, Reiniciar, Ajustes, Trucos, Salir
   Alt+Enter              pantalla completa
-  Mando                  stick izquierdo apunta, A / R2 disparan, B / L2 recargan,
-                         Start = START
-Jugador 2 (mando o segundo ratón) y puntos de mira: Ajustes -> Controles.
+  Mando                  un stick apunta, A / R2 disparan, B / L2 recargan,
+                         Start = START, Guide o Back+Start = menú
+Teclas y botones: Ajustes -> Controles. Por ahora sólo el jugador 1 tiene pistola.
+
 
 OPCIONES (tecla Tab)
-- General: Región (Japón, EE. UU., Exportación), Color de la sangre (rojo / verde),
-  Juego libre (activado por defecto).
-- Vídeo: "Widescreen 16:9" (cámara 16:9 real, HUD en 4:3, la pistola apunta en toda la
-  imagen), "Antialiasing (FXAA)", Resolución interna (supermuestreo), Interpolación nativa
-  de profundidad.
-- Trucos: vida infinita (jugador 1 / jugador 2), munición infinita (sin recargar).
-- El menú de test del propio juego (dificultad, vidas, calibración de la pistola) se abre
-  con el botón Test (ver Ajustes -> Controles).
+- Opciones: Juego libre (activado por defecto), Color de la sangre.
+- Vídeo: gráficos OpenGL o Vulkan, Panorámico 16:9 (cámara 16:9 real, marcadores en 4:3, la
+  pistola apunta en toda la imagen), antialiasing FXAA, resolución interna, suavizar 2D, FPS.
+- Sistema: región (Japón, EE. UU., Exportación), idioma, actualizaciones.
+- Trucos (en pausa): vida infinita (jugador 1 / jugador 2), munición infinita.
+
+ACTUALIZACIONES: Ajustes > Sistema > Actualizaciones busca una versión nueva en GitHub, la
+descarga e instala (se conservan ajustes y juego construido). Si la versión nueva mejora el
+código del juego, el menú propone Ajustes > Sistema > Reconstruir el código del juego.
 
 PROBLEMAS
 - "No se encuentra el módulo de código del juego": ejecuta CONSTRUIR_JUEGO.bat.
-- Tras actualizar el .exe a una versión nueva: ejecuta CONSTRUIR_JUEGO.bat otra vez.
+- Si el menú avisa de mejoras para el código del juego: Ajustes > Sistema > Reconstruir.
 - Problemas de arranque: borra data\hotd2_boot_*.state (se vuelve a crear con la BIOS).
 
-Licencia GPL v2 (basado en Flycast). Código fuente:
+Licencia GPL v2 (nació de Flycast; hoy usa la base propia DC-PC-Base-comun). Código fuente:
 https://github.com/PocketLucho/House-of-the-Dead-2---recomp
