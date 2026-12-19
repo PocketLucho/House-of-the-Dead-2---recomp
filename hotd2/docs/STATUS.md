@@ -2,6 +2,12 @@
 
 Last update: 2026-12-18
 
+## 2026-12-19 — DirectX 11
+
+* The base gained a DirectX 11 graphics option (Windows): the same renderer on Direct3D 11, for GPUs whose
+  OpenGL driver is slow (Intel). If it cannot start, the program uses OpenGL and writes why to
+  `data/graphics.log`.
+
 ## 2026-12-19 — slow GPUs (Intel)
 
 * Native depth interpolation (Flycast's option that fixed the floors on Intel) is back, on by default, in

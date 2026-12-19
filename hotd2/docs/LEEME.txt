@@ -33,7 +33,7 @@ mando"; el jugador 1 sigue con el ratón). Punto de mira azul; Start y Back son 
 
 OPCIONES (tecla Tab)
 - Opciones: Juego libre (activado por defecto), Color de la sangre.
-- Vídeo: gráficos OpenGL o Vulkan, Panorámico 16:9 (cámara 16:9 real, marcadores en 4:3, la
+- Vídeo: gráficos OpenGL, Vulkan o DirectX 11 (Windows; en Intel suele ir mejor), Panorámico 16:9 (cámara 16:9 real, marcadores en 4:3, la
   pistola apunta en toda la imagen), antialiasing FXAA, resolución interna, suavizar 2D, FPS,
   "Transparencias precisas" (desactívala en tarjetas lentas como Intel: mucho más ligera).
 - La interpolación de profundidad nativa va activada (evita los fallos de los suelos en Intel).
